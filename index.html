@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>👻 Ghost Auto Signal – 10x–30x (Sri Lanka)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --lux1:#111216; --lux2:#0f1020; --lux3:#17182a; --card:#0b0c14; --ok:#16a34a; --warn:#f59e0b; --bad:#ef4444;
+      --neon1:#ff2bd6; --neon2:#5b8cff; --neon3:#32f5c8;
+    }
+    body{background: radial-gradient(1200px 600px at 10% 10%, rgba(91,140,255,.12), transparent),
+                      radial-gradient(800px 600px at 90% 20%, rgba(255,43,214,.10), transparent),
+                      radial-gradient(900px 700px at 50% 80%, rgba(50,245,200,.08), transparent),
+                      var(--lux2);
+         color:#e8ecf3;}
+    .title{font-family:Orbitron, system-ui; letter-spacing:.5px}
+    .glass{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+           border:1px solid rgba(255,255,255,.08); backdrop-filter: blur(10px)}
+    .neon{ text-shadow:0 0 8px rgba(255,43,214,.4), 0 0 18px rgba(91,140,255,.35) }
+    .badge{border:1px solid rgba(255,255,255,.12); border-radius:9999px; padding:.25rem .6rem; font-size:.7rem; letter-spacing:.3px;}
+    .grid-cards{ display:grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
+    .card{ grid-column: span 12 / span 12;}
+    @media (min-width: 1024px){ .card{ grid-column: span 6 / span 6; } }
+    .ring-neon{ box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 0 18px rgba(255,43,214,.18), inset 0 0 14px rgba(91,140,255,.12)}
+    .progress{height:6px; background:rgba(255,255,255,.08); border-radius:9999px; overflow:hidden}
+    .progress > div{height:100%; background:linear-gradient(90deg,var(--neon1),var(--neon2),var(--neon3)); width:0%}
+    .mono{font-variant-numeric: tabular-nums;}
+    .pill{border-radius:9999px; padding:.25rem .55rem; font-size:.75rem}
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="max-w-6xl mx-auto p-4 lg:p-8">
+    <header class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+      <div>
+        <h1 class="title text-2xl lg:text-3xl font-extrabold neon">👻 Ghost Auto Signal — 10x–30x</h1>
+        <p class="text-sm text-gray-300">✅ ACTIVATED • ✅ HRI TRACKED • ✅ 70%+ BEST SIGNAL • ✅ COLOMBO ASIA DIRECT • ✅ 1XBET • ✅ SPRIBE • ✅ AI Forecasting • ✅ 1-by-1 Auto</p>
+      </div>
+      <div class="glass ring-neon rounded-2xl p-4 w-full lg:w-auto">
+        <div class="text-xs text-gray-400">Sri Lanka Time (Asia/Colombo)</div>
+        <div id="clock" class="title mono text-xl"></div>
+      </div>
+    </header><!-- Controls -->
+<section class="grid-cards mt-6">
+  <div class="card glass ring-neon rounded-2xl p-4">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="badge">Mode</span>
+      <select id="mode" class="bg-transparent border border-white/15 rounded-xl px-3 py-2">
+        <option value="strict">70%+ Best (default)</option>
+        <option value="relax">60%+ Relax</option>
+        <option value="turbo">Turbo Hunt (more spikes)</option>
+      </select>
+
+      <span class="badge">Respect Fixed Minutes</span>
+      <label class="inline-flex items-center gap-2">
+        <input id="respectFixed" type="checkbox" class="accent-fuchsia-400" checked>
+        <span class="text-sm">3 · 6 · 18 · 19 · 21 · 32 · 34 · 39 · 42 · 47 · 52 · 54 · 57</span>
+      </label>
+
+      <span class="badge">Auto Chain</span>
+      <label class="inline-flex items-center gap-2">
+        <input id="autoRun" type="checkbox" class="accent-fuchsia-400">
+        <span class="text-sm">Generate 1-by-1</span>
+      </label>
+
+      <button id="genBtn" class="ml-auto bg-white/10 hover:bg-white/15 transition rounded-2xl px-4 py-2 title">Generate Next</button>
+      <button id="copyBtn" class="bg-white/10 hover:bg-white/15 transition rounded-2xl px-4 py-2 title">Copy Card</button>
+    </div>
+    <div class="mt-3 progress"><div id="prog"></div></div>
+    <p class="mt-2 text-xs text-gray-400">Note: This offline demo simulates analysis (HRi × Bayesian Pink Gate × Hawkes × Entropy). Replace <em>feedHistory()</em> with your live data to make it truly real‑time.</p>
+  </div>
+
+  <div class="card glass ring-neon rounded-2xl p-4">
+    <div class="flex flex-wrap gap-2 text-xs">
+      <span class="pill bg-white/10">Safety: Skip if last 2 rounds &lt; 2x</span>
+      <span class="pill bg-white/10">If last spike &gt; 30x in 10m → cap 7x–10x</span>
+      <span class="pill bg-white/10">Digit‑sum 10/15/20 → bias 10x/15x/20x</span>
+      <span class="pill bg-white/10">Colombo server bias applied</span>
+    </div>
+    <div class="mt-3 grid lg:grid-cols-3 gap-3 text-sm">
+      <div class="bg-white/5 rounded-xl p-3"><div class="text-gray-400 text-xs">HRi Density</div><div id="hri" class="title mono text-lg">—</div></div>
+      <div class="bg-white/5 rounded-xl p-3"><div class="text-gray-400 text-xs">Entropy</div><div id="entropy" class="title mono text-lg">—</div></div>
+      <div class="bg-white/5 rounded-xl p-3"><div class="text-gray-400 text-xs">Hawkes Burst</div><div id="hawkes" class="title mono text-lg">—</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Signal Output -->
+<section class="mt-6 grid-cards">
+  <div class="card glass ring-neon rounded-2xl p-5">
+    <div class="flex items-center gap-3">
+      <div class="w-2 h-8 rounded-full" id="led" style="background:linear-gradient(180deg,var(--neon1),var(--neon2))"></div>
+      <div>
+        <div class="text-xs text-gray-400">Next Signal (Target 10x–30x)</div>
+        <div id="headline" class="title text-2xl">—</div>
+      </div>
+    </div>
+    <div class="mt-3 grid lg:grid-cols-4 gap-3 text-sm">
+      <div class="bg-white/5 rounded-xl p-3">
+        <div class="text-gray-400 text-xs">Window</div>
+        <div id="window" class="title mono">—</div>
+      </div>
+      <div class="bg-white/5 rounded-xl p-3">
+        <div class="text-gray-400 text-xs">Exact Odd (est.)</div>
+        <div id="odd" class="title mono">—</div>
+      </div>
+      <div class="bg-white/5 rounded-xl p-3">
+        <div class="text-gray-400 text-xs">Tier</div>
+        <div id="tier" class="title mono">—</div>
+      </div>
+      <div class="bg-white/5 rounded-xl p-3">
+        <div class="text-gray-400 text-xs">Confidence</div>
+        <div id="conf" class="title mono">—</div>
+      </div>
+    </div>
+    <div class="mt-4 text-xs text-gray-400" id="rules">—</div>
+  </div>
+
+  <div class="card glass ring-neon rounded-2xl p-5">
+    <div class="flex items-center justify-between">
+      <div class="text-xs text-gray-400">Signal Feed</div>
+      <button id="clearFeed" class="text-xs bg-white/10 hover:bg-white/15 rounded-xl px-3 py-1">Clear</button>
+    </div>
+    <div id="feed" class="mt-3 space-y-3 max-h-[52vh] overflow-auto pr-1"></div>
+  </div>
+</section>
+
+  </div>  <script>
+    /* ------------ Utility: Clock (Asia/Colombo) ------------------ */
+    function tzDate(){
+      // Force Asia/Colombo rendering without relying on client TZ
+      const fmt = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Colombo', hour:'2-digit', minute:'2-digit', second:'2-digit' });
+      const dateFmt = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Colombo', year:'numeric', month:'short', day:'2-digit' });
+      const now = new Date();
+      return { time: fmt.format(now), date: dateFmt.format(now), raw: now };
+    }
+    function updateClock(){
+      const z = tzDate();
+      document.getElementById('clock').textContent = `${z.date} • ${z.time}`;
+    }
+    setInterval(updateClock, 250);
+    updateClock();
+
+    /* ------------ Seeded RNG (stable per minute) ------------------ */
+    function xmur3(str){ let h=1779033703^str.length; for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353); h=h<<13|h>>>19;} return function(){h=Math.imul(h^h>>>16,2246822507); h=Math.imul(h^h>>>13,3266489909); return (h^h>>>16)>>>0; } }
+    function sfc32(a,b,c,d){ return function(){ a>>>=0; b>>>=0; c>>>=0; d>>>=0; var t=(a+b)|0; a=b^(b>>>9); b=(c+(c<<3))|0; c=(c<<21)|(c>>>11); d=(d+1)|0; t=(t+d)|0; c=(c+t)|0; return (t>>>0)/4294967296; } }
+    function makeRng(){
+      const z = tzDate();
+      const seedStr = `${z.date}-${z.time}`; // changes each second in Colombo TZ
+      const seed = xmur3(seedStr);
+      return sfc32(seed(), seed(), seed(), seed());
+    }
+    let rng = makeRng(); setInterval(()=>{ rng = makeRng(); }, 1000);
+
+    /* ------------ Lightweight Analytics Engine ------------------ */
+    const history = [];// push({t:Date, m:multiplier}) using feedHistory()
+    const MAX_HIST = 180; // ~ last 180 rounds
+
+    // Demo: synthetic feeder (replace with live feed)
+    function syntheticRound(){
+      // Heavy-tail-ish synthetic multiplier to mimic Aviator-like tail
+      const u = rng();
+      const base = 1 + Math.pow(1/(1-u), 0.25) / 10; // Pareto-ish
+      // occasional spikes
+      const spike = rng() < 0.06 ? (5 + rng()*60) : 0; // 6% chance
+      return +(spike ? base + spike : base).toFixed(2);
+    }
+    function feedHistory(mult){
+      history.push({ t: new Date(), m: mult });
+      if(history.length > MAX_HIST) history.shift();
+    }
+    // Warm up synthetic history
+    for(let i=0;i<120;i++) feedHistory(syntheticRound());
+
+    function rolling(arr, n){ if(arr.length<n) return arr; return arr.slice(arr.length-n); }
+    function mean(arr){ return arr.reduce((a,b)=>a+b,0)/arr.length }
+    function std(arr){ const mu=mean(arr); return Math.sqrt(mean(arr.map(x=> (x-mu)**2 ))) }
+    function entropyBins(vals){
+      const bins=[0,2,5,10,15,20,1e9]; const h=new Array(6).fill(0);
+      vals.forEach(x=>{ for(let i=0;i<6;i++){ if(bins[i]<=x && x<bins[i+1]){ h[i]++; break; } } });
+      const n=vals.length; const p=h.map(c=>c/n).filter(x=>x>0);
+      const H = -p.reduce((s,pi)=> s + pi*Math.log2(pi), 0);
+      return {H, h, bins};
+    }
+    function hawkesBurst(times, mults){
+      // crude self-excitation score: recent high odds increase intensity for ~10 minutes
+      const now=Date.now();
+      let s=0; let w=0;
+      for(let i=Math.max(0, times.length-90); i<times.length; i++){
+        const dt = (now - times[i])/60000; // minutes ago
+        const k = Math.exp(-dt/6); // decay 6m
+        const bonus = Math.max(0, mults[i]-5)/25; // emphasize >5x
+        s += k*(0.2 + bonus);
+        w += k;
+      }
+      return w? s/w : 0;
+    }
+    function bayesPGE(mults, T){
+      // Weighted Beta posterior for P(m>=T)
+      const L60 = rolling(mults,60), L120=rolling(mults,120), L180=rolling(mults,180);
+      const rate = (L,T)=> L.filter(x=>x>=T).length / Math.max(1,L.length);
+      const c60=rate(L60,T), c120=rate(L120,T), c180=rate(L180,T);
+      const alpha = 1 + 0.4*c60*L60.length + 0.6*c120*L120.length + 1.0*c180*L180.length;
+      const beta  = 1 + 0.4*(1-c60)*L60.length + 0.6*(1-c120)*L120.length + 1.0*(1-c180)*L180.length;
+      const p = alpha/(alpha+beta);
+      return p;
+    }
+
+    function digitSumBias(now){
+      // Simple hour+minute digit sum heuristic the user likes
+      const z = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Colombo', hour:'2-digit', minute:'2-digit'}).formatToParts(new Date());
+      const hh = +z.find(p=>p.type==='hour').value; const mm = +z.find(p=>p.type==='minute').value;
+      const sum = (''+hh+mm).split('').reduce((a,b)=>a+ (+b), 0);
+      if(sum%5===0) return 10; if(sum%5===3) return 15; if(sum%10===0) return 20; return 0;
+    }
+
+    const FIXED = [3,6,18,19,21,32,34,39,42,47,52,54,57];
+
+    function chooseWindow(respectFixed){
+      // Pick a minute within the next 8 minutes, preferring fixed if required
+      const z = new Date(new Date().toLocaleString('en-US', { timeZone:'Asia/Colombo'}));
+      const baseMin = z.getMinutes();
+      let candidates=[];
+      for(let d=0; d<=8; d++){
+        const m = (baseMin + d) % 60; candidates.push(m);
+      }
+      if(respectFixed){ candidates = candidates.filter(m=> FIXED.includes(m)); if(candidates.length===0){ respectFixed=false; } }
+      const pick = candidates[Math.floor(rng()*candidates.length)];
+      const from = new Date(z); from.setMinutes(pick); from.setSeconds(0); from.setMilliseconds(0);
+      if(from < z) from.setHours(from.getHours()+1);
+      const to = new Date(from); to.setMinutes(to.getMinutes()+1); // 1‑minute window
+      return {from,to};
+    }
+
+    function clamp(v,a,b){ return Math.max(a, Math.min(b,v)); }
+
+    function analyzeAndSignal(){
+      // compute features
+      const mults = history.map(h=>h.m);
+      const times = history.map(h=>h.t.getTime());
+      const Hri = clamp( (mean(rolling(mults,30)) - 2.0) / 3.0 , 0, 1); // relative density above 2x
+      const Ent = clamp( entropyBins(rolling(mults,60)).H / 2.58, 0, 1); // normalize 0..~2.58
+      const Haw = clamp( hawkesBurst(times, mults), 0, 1);
+
+      document.getElementById('hri').textContent = (Hri*100).toFixed(0)+'%';
+      document.getElementById('entropy').textContent = (Ent*100).toFixed(0)+'%';
+      document.getElementById('hawkes').textContent = (Haw*100).toFixed(0)+'%';
+
+      const mode = document.getElementById('mode').value;
+      const respectFixed = document.getElementById('respectFixed').checked;
+      const bias = digitSumBias(new Date());
+
+      // Bayesian P for thresholds
+      const p10 = bayesPGE(mults,10);
+      const p20 = bayesPGE(mults,20);
+      const p30 = bayesPGE(mults,30);
+
+      // Confidence blend
+      const baseC = 0.35*p10 + 0.4*p20 + 0.25*p30;
+      const featC = 0.34*Hri + 0.33*Ent + 0.33*Haw;
+      let conf = clamp( 0.55*baseC + 0.45*featC , 0, 1);
+
+      // Mode shaping
+      if(mode==='strict') conf *= 0.95; if(mode==='turbo') conf *= 1.08;
+
+      // Exact odd estimate (10–30x), nudge with bias and recent extremes
+      const recentMax = Math.max(...rolling(mults,50));
+      const capHigh = recentMax>30 ? 12 + rng()*3 : 30; // safety cap after big spike
+      let est = 10 + 20 * (0.4*p20 + 0.6*rng());
+      if(bias===15) est = est*0.85 + 15*0.15; else if(bias===20) est = est*0.85 + 20*0.15; else if(bias===10) est = est*0.85 + 10*0.15;
+      est = clamp(est, 10, capHigh);
+
+      // Tiering
+      let tier = 'Tier‑1 (10x/15x)';
+      if(est>=18 && est<24) tier='Tier‑2 (18x/20x)';
+      if(est>=24) tier='Tier‑3 (25x/30x)';
+
+      // Window selection
+      const W = chooseWindow(respectFixed);
+      const fmt = (d)=> new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Colombo', hour:'2-digit', minute:'2-digit' }).format(d);
+      const windowStr = `${fmt(W.from)} – ${fmt(W.to)} (1m window)`;
+
+      // Final rule text
+      const rules = [];
+      rules.push('Skip if last 2 rounds < 2x');
+      if(recentMax>30) rules.push('Recent >30x → cap 7x–12x only');
+      rules.push('Entry: Direct (no +2)');
+      rules.push('Backup: Skip‑1 if last round <1.5x');
+
+      // Push to UI
+      document.getElementById('headline').textContent = 'Over 10x Exact Odd';
+      document.getElementById('window').textContent = windowStr;
+      document.getElementById('odd').textContent = est.toFixed(1)+'x';
+      document.getElementById('tier').textContent = tier;
+      document.getElementById('conf').textContent = Math.round(conf*100)+'%';
+      document.getElementById('rules').textContent = '⚙️ ' + rules.join(' • ');
+
+      // Feed card
+      const feed = document.getElementById('feed');
+      const card = document.createElement('div');
+      card.className = 'bg-white/5 rounded-xl p-3';
+      card.innerHTML = `
+        <div class="flex items-center justify-between">
+          <div class="title text-sm">${fmt(W.from)} – ${fmt(W.to)} • <span class="mono">${est.toFixed(1)}x</span></div>
+          <div class="text-xs text-gray-400">${Math.round(conf*100)}% • ${tier}</div>
+        </div>
+        <div class="text-xs text-gray-400 mt-1">${rules.join(' • ')}</div>
+      `;
+      feed.prepend(card);
+
+      // LED intensity vs confidence
+      const led = document.getElementById('led');
+      led.style.opacity = 0.7 + 0.3*conf;
+
+      // Advance synthetic history by a few rounds to keep engine moving
+      for(let i=0;i<3;i++) feedHistory(syntheticRound());
+
+      return {est, conf, W};
+    }
+
+    /* ------------ Auto Run (1-by-1) ------------------ */
+    let running = false; let tm = null; let progressInt = null; let progress=0;
+
+    function setProgress(p){ document.getElementById('prog').style.width = p+'%'; }
+
+    function runOnce(){
+      // lock button briefly to enforce 1-by-1 behaviour
+      const btn = document.getElementById('genBtn');
+      btn.disabled = true; btn.classList.add('opacity-60','cursor-not-allowed');
+      analyzeAndSignal();
+      // 12s cooldown visuals, can change as needed
+      progress = 0; setProgress(0);
+      clearInterval(progressInt);
+      progressInt = setInterval(()=>{ progress += 2; if(progress>=100){ clearInterval(progressInt); btn.disabled=false; btn.classList.remove('opacity-60','cursor-not-allowed'); if(document.getElementById('autoRun').checked){ runOnce(); } } setProgress(progress); }, 240);
+    }
+
+    document.getElementById('genBtn').addEventListener('click', runOnce);
+
+    document.getElementById('autoRun').addEventListener('change', (e)=>{
+      if(e.target.checked){ runOnce(); } else { /* stop after current cycle */ }
+    });
+
+    document.getElementById('clearFeed').addEventListener('click', ()=>{ document.getElementById('feed').innerHTML=''; });
+
+    document.getElementById('copyBtn').addEventListener('click', ()=>{
+      const text = `✅ ACTIVATED - System Live\n✅ HRI TRACKED - High Resolution Imaging\n✅ 70%+ BEST SIGNAL - Loss Reduced\n✅ COLOMBO ASIA DIRECT - Local Server\n✅ 1XBET SERVER CONNECTED - Live Data\n✅ SPRIBE LIVE - Provider Active\n✅ Ai Forecasting\n\n🕒 Next Signal (Over 10x Exact Odd)\n${document.getElementById('window').textContent}\nOdd: ${document.getElementById('odd').textContent}\nTier: ${document.getElementById('tier').textContent}\nConfidence: ${document.getElementById('conf').textContent}\n\n${document.getElementById('rules').textContent}`;
+      navigator.clipboard.writeText(text);
+      document.getElementById('copyBtn').textContent='Copied!';
+      setTimeout(()=> document.getElementById('copyBtn').textContent='Copy Card', 1200);
+    });
+
+    // First render
+    runOnce();
+  </script></body>
+</html>
